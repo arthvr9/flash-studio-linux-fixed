@@ -1,0 +1,65 @@
+--- a/resources/web/guide/0/load.js
++++ b/resources/web/guide/0/load.js
+@@ -23,5 +23,5 @@
+ 
+ function JumpToTarget()
+ {
+-	window.open('../'+TargetPage+'/index.html','_self');
++	window.location.href='../'+TargetPage+'/index.html';
+ }
+\ No newline at end of file
+--- a/resources/web/guide/21/21.js
++++ b/resources/web/guide/21/21.js
+@@ -319,7 +319,7 @@
+ 	let nChoose=OnExitFilter();
+ 	
+ 	if(nChoose>0)
+-		window.open('../22/index.html','_self');
++		window.location.href='../22/index.html';
+ }
+ 
+ function OnExitFilter() {
+--- a/resources/web/guide/21/index.html
++++ b/resources/web/guide/21/index.html
+@@ -117,7 +117,7 @@
+ 	
+ </div>
+ <div id="AcceptArea">
+-	<div class="ButtonStyleRegular ButtonTypeChoice trans" id="PreBtn" tid="t8"  onclick="window.open('../1/index.html','_self')">Back</div>
++	<div class="ButtonStyleRegular ButtonTypeChoice trans" id="PreBtn" tid="t8"  onclick="window.location.href='../1/index.html'">Back</div>
+ 	<div class="ButtonStyleConfirm ButtonTypeChoice trans" id="AcceptBtn" tid="t9"  onclick="GotoFilamentPage()">Next</div>
+ </div>
+ 	
+--- a/resources/web/guide/3/index.html
++++ b/resources/web/guide/3/index.html
+@@ -33,7 +33,7 @@
+ </div>
+ </div>		
+ <div id="AcceptArea">
+-	<div class="ButtonStyleRegular ButtonTypeChoice trans" tid="t8" id="PreBtn"  onclick="window.open('../11/index.html','_self')">Back</div>
++	<div class="ButtonStyleRegular ButtonTypeChoice trans" tid="t8" id="PreBtn"  onclick="window.location.href='../11/index.html'">Back</div>
+ 	<div class="ButtonStyleConfirm ButtonTypeChoice trans" tid="t9" id="AcceptBtn"  onclick="GotoNextPage()">Next</div>
+ </div>
+ </body>
+--- a/resources/web/guide/31/index.html
++++ b/resources/web/guide/31/index.html
+@@ -32,7 +32,7 @@
+ </div>
+ </div>		
+ <div id="AcceptArea">
+-	<div class="ButtonStyleRegular ButtonTypeChoice trans" tid="t8" id="PreBtn"  onclick="window.open('../11/index.html','_self')">Back</div>
++	<div class="ButtonStyleRegular ButtonTypeChoice trans" tid="t8" id="PreBtn"  onclick="window.location.href='../11/index.html'">Back</div>
+ 	<div class="ButtonStyleConfirm ButtonTypeChoice trans" tid="t9" id="AcceptBtn"  onclick="GotoNextPage()">Next</div>
+ </div>
+ </body>
+--- a/resources/web/guide/js/globalapi.js
++++ b/resources/web/guide/js/globalapi.js
+@@ -260,7 +260,7 @@
+ /*--------Studio WX Message-------*/
+ function IsInSlicer()
+ {
+-	let bMatch=navigator.userAgent.match(  RegExp('BBL-Slicer','i') );
++	let bMatch=navigator.userAgent.match(  RegExp('BBL-Slicer|Orca-Flashforge','i') );
+ 	
+ 	return bMatch;
+ }
