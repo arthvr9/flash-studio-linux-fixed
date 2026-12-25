@@ -1,3 +1,6 @@
 *.AppImage
 *.zip
 squashfs-root/
+__pycache__/
+*.so
+enderecos.h

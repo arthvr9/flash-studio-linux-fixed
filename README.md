@@ -22,9 +22,26 @@ O assistente inicial (Setup Wizard) travava por dois motivos:
 2. **Lista de impressoras vazia.** As páginas só enviam mensagens se o user agent
    contiver `BBL-Slicer`, mas o programa usa `Orca-Flashforge`. Agora aceitam os dois.
 
+## Tema escuro monocromático (opcional)
+
+```bash
+sudo pacman -S --needed gcc binutils python
+tema/instalar.sh              # ou: tema/instalar.sh /pasta/do/flash-studio
+tema/instalar.sh --remover    # desfaz
+```
+
+Deixe o modo escuro ligado nas preferências do programa. O executável não é
+alterado: uma biblioteca carregada com `LD_PRELOAD` desvia as funções de cor na
+memória. Fundo claro vira escuro, texto escuro vira claro e azul/verde de destaque
+vira cinza. Cores de filamento e de tipo de linha são mantidas.
+
+Só funciona com o executável 1.7.8; em outra versão o instalador recusa.
+As cores ficam na função `muda()` de `tema/tema.c`. Para abrir sem o tema,
+use o `AppRun`.
+
 ## Limitações
 
 - Testado só com a versão 1.7.8, no XFCE com X11.
-- Só o assistente foi testado. Fatiamento e conexão com a impressora, não.
+- Testados: assistente e fatiamento de um cubo. Impressão e multicor, não.
 - A checagem de `BBL-Slicer` também existe em `login`, `homepage`, `orca` e
   `include`, dentro de `resources/web`. O patch não altera essas pastas.
